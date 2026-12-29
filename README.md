@@ -2,15 +2,15 @@
 
 An end-to-end ELT project that ingests public GitHub event data from [GH Archive](https://www.gharchive.org/), stores it in Amazon S3, loads it into Snowflake, and builds a repository-level reporting table with dbt. Prefect orchestrates the workflow, and Docker Compose provides the local Prefect server and worker.
 
-The design is intentionally resource-conscious: on my 8 GB PC, each scheduled run requests three hourly archives, not an entire week of data. I stage the compressed downloads and combined NDJSON on disk and use Polars' streaming Parquet writer to reduce memory pressure. This is a trade-off for a manageable personal workload, not a hard memory limit or a claim of complete weekly coverage.
+I stage the compressed downloads and combined NDJSON on disk and use Polars' streaming Parquet writer to reduce memory pressure. This is a trade-off for a manageable personal workload, not a hard memory limit or a claim of complete weekly coverage.
 
 The Prefect deployment is scheduled for Mondays at 08:00 in `America/Toronto`. It uses a window ending one hour before the flow starts. A direct `python main.py` run starts the flow immediately; it does not wait for that schedule.
 
-![Metabase dashboard querying NASA data in Athena](assets/prefect-elt-flow.png)
+![Prefect ELT flow run completed ](assets/prefect-elt-flow.png)
 
-![Prefect flow run completed](assets/dbt-test.png)
+![dbt build and tests passing ](assets/dbt-test.png)
 
-![Lambda trigger on s3 bucket](assets/snowflake-table.png)
+![Snowflake cleaned Github events table](assets/snowflake-table.png)
 
 ## Architecture
 
