@@ -1,8 +1,6 @@
 name: ELT Snowflake & dbt CI
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
 
@@ -34,7 +32,7 @@ jobs:
         run: python -m pytest
 
   dbt-build:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: lint-and-test
     runs-on: ubuntu-latest
     permissions:
       contents: read
