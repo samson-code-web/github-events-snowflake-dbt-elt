@@ -6,6 +6,12 @@ The design is intentionally resource-conscious: on my 8 GB PC, each scheduled ru
 
 The Prefect deployment is scheduled for Mondays at 08:00 in `America/Toronto`. It uses a window ending one hour before the flow starts. A direct `python main.py` run starts the flow immediately; it does not wait for that schedule.
 
+![Metabase dashboard querying NASA data in Athena](assets/prefect-elt-flow.png)
+
+![Prefect flow run completed](assets/dbt-test.png)
+
+![Lambda trigger on s3 bucket](assets/snowflake-table.png)
+
 ## Architecture
 
 ```text
